@@ -1,0 +1,462 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--bg);
+  --color-panel: var(--panel);
+  --color-card: var(--card);
+  --color-card-foreground: var(--fg);
+  --color-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-fg);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--fg);
+  --color-brand: #ff5500;
+  --color-brand-hover: #e64d00;
+  --color-brand-foreground: #ffffff;
+  --color-ring: #ff5500;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-destructive: #ef4444;
+}
+
+:root,
+[data-theme="dark"] {
+  --bg: #08080a;
+  --panel: rgba(17, 17, 20, 0.72);
+  --card: rgba(26, 26, 30, 0.68);
+  --muted: rgba(39, 39, 44, 0.85);
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: rgba(255, 255, 255, 0.08);
+  --fg: #fafafa;
+  --muted-fg: #a1a1aa;
+  --music-accent: #ff5500;
+  --music-accent-rgb: 255, 85, 0;
+  --music-glow-1: rgba(255, 85, 0, 0.34);
+  --music-glow-2: rgba(110, 86, 207, 0.22);
+  --glass-bg: rgba(14, 14, 18, 0.54);
+  --glass-elevated-bg: rgba(20, 20, 25, 0.7);
+  --glass-pill-bg: rgba(255, 255, 255, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.11);
+  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --lyric-glow: 0 0 26px rgba(var(--music-accent-rgb), 0.42), 0 0 56px rgba(255, 255, 255, 0.18);
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f5f5f7;
+  --panel: rgba(250, 250, 252, 0.76);
+  --card: rgba(255, 255, 255, 0.82);
+  --muted: rgba(228, 228, 231, 0.8);
+  --border: rgba(9, 9, 11, 0.08);
+  --accent: rgba(9, 9, 11, 0.05);
+  --fg: #09090b;
+  --muted-fg: #52525b;
+  --music-accent: #ff5500;
+  --music-accent-rgb: 255, 85, 0;
+  --music-glow-1: rgba(255, 85, 0, 0.22);
+  --music-glow-2: rgba(99, 102, 241, 0.18);
+  --glass-bg: rgba(252, 252, 254, 0.72);
+  --glass-elevated-bg: rgba(255, 255, 255, 0.88);
+  --glass-pill-bg: rgba(9, 9, 11, 0.05);
+  --glass-highlight: rgba(255, 255, 255, 0.82);
+  --glass-shadow: 0 10px 32px rgba(0, 0, 0, 0.10);
+  --lyric-glow: 0 0 22px rgba(var(--music-accent-rgb), 0.28);
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family:
+      -apple-system,
+      BlinkMacSystemFont,
+      "SF Pro Display",
+      "SF Pro Text",
+      "Segoe UI Variable Text",
+      "Inter",
+      "Segoe UI",
+      sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow: hidden;
+  }
+
+  @media (pointer: fine) {
+    html,
+    body,
+    #root {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 3l2.2 13.8 4-3.1 2.8 5.2 2.2-1.1-2.8-5.2 4.8-.6L14 3l-2.6 3.5H7.2L4 3z' fill='%23fafafa' stroke='%2309090b' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='8.4' cy='9.2' r='0.9' fill='%2309090b'/%3E%3Ccircle cx='12' cy='9.2' r='0.9' fill='%2309090b'/%3E%3C/svg%3E") 4 3, auto;
+    }
+
+    button,
+    a,
+    [role="button"],
+    input[type="range"],
+    .cursor-pointer {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='7.5' cy='7.5' r='2.1' fill='%23fafafa' stroke='%2309090b' stroke-width='1.4'/%3E%3Ccircle cx='12' cy='5.5' r='2.2' fill='%23fafafa' stroke='%2309090b' stroke-width='1.4'/%3E%3Ccircle cx='16.5' cy='7.5' r='2.1' fill='%23fafafa' stroke='%2309090b' stroke-width='1.4'/%3E%3Cpath d='M7.2 13.5c0-2.6 2.1-4.3 4.8-4.3s4.8 1.7 4.8 4.3c0 3.2-2.2 5.2-4.8 5.2s-4.8-2-4.8-5.2z' fill='%23fafafa' stroke='%2309090b' stroke-width='1.5'/%3E%3C/svg%3E") 12 6, pointer;
+    }
+
+    button:active,
+    a:active,
+    [role="button"]:active,
+    input[type="range"]:active,
+    .cursor-pointer:active {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='7.5' cy='8.8' r='2' fill='%23ff5500' stroke='%2309090b' stroke-width='1.3'/%3E%3Ccircle cx='12' cy='7' r='2.1' fill='%23ff5500' stroke='%2309090b' stroke-width='1.3'/%3E%3Ccircle cx='16.5' cy='8.8' r='2' fill='%23ff5500' stroke='%2309090b' stroke-width='1.3'/%3E%3Cpath d='M7.5 14.3c0-2.4 2-3.9 4.5-3.9s4.5 1.5 4.5 3.9c0 2.9-2 4.7-4.5 4.7s-4.5-1.8-4.5-4.7z' fill='%23fafafa' stroke='%2309090b' stroke-width='1.5'/%3E%3C/svg%3E") 12 8, pointer;
+    }
+
+    input[type="text"],
+    input[type="search"],
+    input:not([type]),
+    textarea,
+    [contenteditable="true"] {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M9 5l1.8 2h2.4L15 5M12 7v10M8.5 19h7' fill='none' stroke='%2309090b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 5l1.8 2h2.4L15 5M12 7v10M8.5 19h7' fill='none' stroke='%23fafafa' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 12 12, text;
+    }
+
+    [data-tauri-drag-region] {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='8' cy='8.5' r='1.9' fill='%23fafafa' stroke='%2309090b' stroke-width='1.3'/%3E%3Ccircle cx='12' cy='7' r='2' fill='%23fafafa' stroke='%2309090b' stroke-width='1.3'/%3E%3Ccircle cx='16' cy='8.5' r='1.9' fill='%23fafafa' stroke='%2309090b' stroke-width='1.3'/%3E%3Cpath d='M7.8 14c0-2.3 1.9-3.8 4.2-3.8s4.2 1.5 4.2 3.8c0 2.8-1.9 4.5-4.2 4.5S7.8 16.8 7.8 14z' fill='%23fafafa' stroke='%2309090b' stroke-width='1.4'/%3E%3C/svg%3E") 12 10, grab;
+    }
+  }
+
+  .studio-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .studio-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .studio-scroll::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 9999px;
+  }
+}
+
+/* Apple HIG Liquid Glass surfaces */
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+.liquid-glass-elevated {
+  background: var(--glass-elevated-bg);
+  backdrop-filter: blur(32px) saturate(195%);
+  -webkit-backdrop-filter: blur(32px) saturate(195%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--glass-shadow);
+}
+
+.liquid-pill {
+  background: var(--glass-pill-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+/* Smooth Apple HIG spring transitions */
+.apple-transition {
+  transition-timing-function: var(--ease-apple);
+  transition-duration: 280ms;
+}
+
+/* Glow Smooth Lyrics */
+.lyric-line {
+  transform-origin: left center;
+  transition:
+    opacity 420ms var(--ease-apple),
+    transform 420ms var(--ease-apple),
+    filter 420ms var(--ease-apple),
+    color 320ms var(--ease-apple),
+    text-shadow 420ms var(--ease-apple);
+  will-change: transform, opacity, filter;
+}
+
+.lyric-line-stage {
+  transform-origin: left center;
+}
+
+.lyric-line-inactive {
+  opacity: 0.34;
+  transform: scale(0.96);
+  filter: blur(0.4px);
+}
+
+.lyric-line-near {
+  opacity: 0.56;
+  transform: scale(0.985);
+  filter: blur(0px);
+}
+
+.lyric-line-inactive:hover,
+.lyric-line-near:hover {
+  opacity: 0.82;
+  filter: blur(0px);
+}
+
+.lyric-line-active {
+  opacity: 1;
+  transform: scale(1.03);
+  filter: blur(0px);
+  color: var(--color-foreground);
+  text-shadow: var(--lyric-glow);
+}
+
+/* Apple Music full-stage lyrics fade mask */
+.lyrics-mask {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 15%,
+    black 83%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 15%,
+    black 83%,
+    transparent 100%
+  );
+}
+
+.lyric-apple-line {
+  transform-origin: left center;
+  transition:
+    opacity 380ms var(--ease-apple),
+    transform 380ms var(--ease-apple),
+    color 300ms var(--ease-apple),
+    text-shadow 380ms var(--ease-apple);
+  will-change: transform, opacity;
+}
+
+.lyric-apple-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1.02);
+  color: #ffffff;
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.26);
+}
+
+.lyric-apple-near {
+  opacity: 0.44;
+  transform: translate3d(0, 0, 0) scale(0.99);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.lyric-apple-far {
+  opacity: 0.24;
+  transform: translate3d(0, 0, 0) scale(0.98);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.lyric-apple-near:hover,
+.lyric-apple-far:hover {
+  opacity: 0.82;
+}
+
+/* Apple Music 3-dot intro/interlude pulse */
+@keyframes apple-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.1);
+  }
+}
+
+.apple-dot-1 {
+  animation: apple-dot-pulse 1.5s ease-in-out infinite;
+}
+
+.apple-dot-2 {
+  animation: apple-dot-pulse 1.5s ease-in-out 0.24s infinite;
+}
+
+.apple-dot-3 {
+  animation: apple-dot-pulse 1.5s ease-in-out 0.48s infinite;
+}
+
+/* Ambient artwork aura breathing */
+@keyframes aura-drift {
+  0%,
+  100% {
+    transform: scale(1.22) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.3) translate3d(1.5%, -1.5%, 0);
+  }
+}
+
+.animate-aura-drift {
+  animation: aura-drift 18s ease-in-out infinite;
+}
+
+/* Minimal 3-bar active track indicator */
+@keyframes bar-bounce {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.playing-bar-1 {
+  animation: bar-bounce 0.85s ease-in-out infinite;
+}
+
+.playing-bar-2 {
+  animation: bar-bounce 0.65s ease-in-out 0.18s infinite;
+}
+
+.playing-bar-3 {
+  animation: bar-bounce 0.95s ease-in-out 0.32s infinite;
+}
+
+/* Catify icon head-bobbing + circular wave rings when playing */
+@keyframes cat-headbob {
+  0%,
+  100% {
+    transform: rotate(-8deg) translateY(-1.5px) scale(1.04);
+  }
+  50% {
+    transform: rotate(8deg) translateY(1px) scale(0.98);
+  }
+}
+
+.animate-cat-bob {
+  animation: cat-headbob 0.62s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes cat-wave-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.cat-wave-1 {
+  animation: cat-wave-ring 1.4s ease-out infinite;
+}
+
+.cat-wave-2 {
+  animation: cat-wave-ring 1.4s ease-out 0.7s infinite;
+}
+
+/* Smooth GPU-composited interaction transitions */
+@keyframes view-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-view-enter {
+  animation: view-enter 240ms var(--ease-apple) both;
+}
+
+@keyframes stage-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-stage-enter {
+  animation: stage-enter 320ms var(--ease-apple) both;
+}
+
+@keyframes modal-backdrop {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modal-backdrop 180ms ease-out both;
+}
+
+@keyframes modal-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modal-pop 220ms var(--ease-apple) both;
+}
+
+@keyframes menu-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-menu-pop {
+  animation: menu-pop 160ms var(--ease-apple) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aura-drift,
+  .animate-cat-bob,
+  .cat-wave-1,
+  .cat-wave-2,
+  .animate-view-enter,
+  .animate-stage-enter,
+  .animate-modal-backdrop,
+  .animate-modal-pop,
+  .animate-menu-pop {
+    animation: none;
+  }
+  .lyric-line {
+    transition: opacity 150ms ease-out;
+    transform: none !important;
+    filter: none !important;
+  }
+}

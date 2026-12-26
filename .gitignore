@@ -1,0 +1,11 @@
+node_modules/
+dist/
+src-tauri/target/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log

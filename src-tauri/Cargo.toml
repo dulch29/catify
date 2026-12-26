@@ -1,0 +1,32 @@
+[package]
+name = "catify"
+version = "0.1.0"
+description = "Catify - Studio Utility Rust Music Player"
+authors = ["User"]
+edition = "2021"
+
+[lib]
+name = "catify_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+symphonia = { version = "0.5", features = ["all"] }
+cpal = "0.15"
+ringbuf = "0.4"
+reqwest = { version = "0.12", features = ["json", "stream"] }
+dirs = "5"
+uuid = { version = "1", features = ["v4"] }
+thiserror = "2"
+chrono = { version = "0.4", features = ["serde"] }
+zip = "2"
+urlencoding = "2"
+rustfft = "6"
+souvlaki = "0.7"
