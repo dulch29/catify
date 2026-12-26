@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Heart, ListMusic, Loader2, Play, RefreshCw, Search, Sparkles, X } from "lucide-react";
+import { Heart, Link2, ListMusic, Loader2, Play, RefreshCw, Search, Sparkles, X } from "lucide-react";
 import { api } from "@/lib/api";
 import {
   searchResultToTrack,
@@ -156,10 +156,10 @@ export function HomeView({
   return (
     <section className="flex h-full flex-col overflow-hidden">
       {/* Inline search right on Explore */}
-      <header className="flex h-14 shrink-0 items-center px-7">
+      <header className="flex h-14 shrink-0 items-center gap-2 px-4 sm:px-7">
         <form
           onSubmit={handleSearch}
-          className="liquid-pill flex h-9 w-full max-w-md items-center gap-2.5 rounded-full border border-border px-3.5 transition-colors focus-within:border-foreground/25"
+          className="liquid-pill flex h-9 min-w-0 flex-1 max-w-md items-center gap-2.5 rounded-full border border-border px-3.5 transition-colors focus-within:border-foreground/25"
         >
           {searching ? (
             <Loader2
@@ -187,9 +187,18 @@ export function HomeView({
             </button>
           )}
         </form>
+        <Button
+          variant="secondary"
+          size="icon"
+          onClick={onOpenImport}
+          aria-label="Import Spotify or YouTube Music"
+          className="h-9 w-9 shrink-0 rounded-full md:hidden"
+        >
+          <Link2 className="h-4 w-4" style={{ color: "var(--music-accent)" }} />
+        </Button>
       </header>
 
-      <div className="studio-scroll flex-1 overflow-y-auto px-7 pb-8 pt-2">
+      <div className="studio-scroll flex-1 overflow-y-auto px-4 pb-36 pt-2 sm:px-7 lg:pb-8">
         {hasSearched ? (
           <div className="animate-view-enter">
             <div className="mb-3 flex items-center justify-between">
@@ -235,9 +244,9 @@ export function HomeView({
         ) : (
           <>
             {/* Hero Feature */}
-            <div className="relative mb-8 flex items-center justify-between gap-6 overflow-hidden rounded-2xl border border-border liquid-glass px-8 py-7">
+            <div className="relative mb-6 flex items-center justify-between gap-4 overflow-hidden rounded-2xl border border-border liquid-glass px-5 py-5 sm:mb-8 sm:gap-6 sm:px-8 sm:py-7">
               <div className="z-10 max-w-md">
-                <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
                   {heroTrack ? heroTrack.title : "Your Music, Your Theme"}
                 </h1>
                 <p className="mt-1.5 text-sm text-muted-foreground">

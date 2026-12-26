@@ -196,7 +196,7 @@ export function SettingsView({
 
   return (
     <section className="flex h-full flex-col">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border px-7 py-4">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-4 sm:px-7">
         <h1 className="text-2xl font-bold tracking-tight text-foreground">
           Settings
         </h1>
@@ -231,7 +231,7 @@ export function SettingsView({
         </div>
       </header>
 
-      <div className="studio-scroll flex-1 overflow-y-auto px-7 py-6">
+      <div className="studio-scroll flex-1 overflow-y-auto px-4 py-5 pb-36 sm:px-7 sm:py-6 lg:pb-8">
         <div key={tab} className="animate-view-enter flex max-w-2xl flex-col gap-5">
           {tab === "general" && (
             <>
@@ -368,33 +368,35 @@ export function SettingsView({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-10 gap-2 pt-2">
-                  {BAND_LABELS.map((label, idx) => {
-                    const db = dsp.eq.bandsDb[idx] ?? 0;
-                    return (
-                      <div key={label} className="flex flex-col items-center gap-2">
-                        <span className="text-[11px] text-muted-foreground tabular-nums">
-                          {db > 0 ? `+${db.toFixed(1)}` : db.toFixed(1)}
-                        </span>
-                        <div className="relative flex h-32 w-8 items-center justify-center">
-                          <input
-                            type="range"
-                            min={-12}
-                            max={12}
-                            step={0.5}
-                            value={db}
-                            aria-label={`${label} Hz gain`}
-                            onChange={(e) => handleBandChange(idx, Number(e.target.value))}
-                            className="h-28 w-6 cursor-pointer accent-[#ff5500]"
-                            style={{ writingMode: "vertical-lr", direction: "rtl" }}
-                          />
+                <div className="studio-scroll overflow-x-auto pb-1">
+                  <div className="grid min-w-[480px] grid-cols-10 gap-2 pt-2">
+                    {BAND_LABELS.map((label, idx) => {
+                      const db = dsp.eq.bandsDb[idx] ?? 0;
+                      return (
+                        <div key={label} className="flex flex-col items-center gap-2">
+                          <span className="text-[11px] text-muted-foreground tabular-nums">
+                            {db > 0 ? `+${db.toFixed(1)}` : db.toFixed(1)}
+                          </span>
+                          <div className="relative flex h-32 w-8 items-center justify-center">
+                            <input
+                              type="range"
+                              min={-12}
+                              max={12}
+                              step={0.5}
+                              value={db}
+                              aria-label={`${label} Hz gain`}
+                              onChange={(e) => handleBandChange(idx, Number(e.target.value))}
+                              className="h-28 w-6 cursor-pointer accent-[#ff5500]"
+                              style={{ writingMode: "vertical-lr", direction: "rtl" }}
+                            />
+                          </div>
+                          <span className="text-xs font-medium text-foreground tabular-nums">
+                            {label}
+                          </span>
                         </div>
-                        <span className="text-xs font-medium text-foreground tabular-nums">
-                          {label}
-                        </span>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
+                  </div>
                 </div>
               </Card>
 

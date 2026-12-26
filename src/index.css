@@ -145,6 +145,10 @@
     background: var(--color-border);
     border-radius: 9999px;
   }
+
+  .safe-pb {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
 }
 
 /* Apple HIG Liquid Glass surfaces */

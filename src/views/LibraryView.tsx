@@ -35,7 +35,7 @@ export function LibraryView({
 }: LibraryViewProps) {
   return (
     <section className="flex h-full flex-col">
-      <header className="flex items-center justify-between px-7 py-5">
+      <header className="flex items-center justify-between px-4 py-4 sm:px-7 sm:py-5">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">
             {title}
@@ -63,7 +63,7 @@ export function LibraryView({
         </div>
       </header>
 
-      <div className="studio-scroll flex-1 overflow-y-auto px-5 pb-8">
+      <div className="studio-scroll flex-1 overflow-y-auto px-3 pb-36 sm:px-5 lg:pb-8">
         {tracks.length === 0 ? (
           <div className="mx-2 flex h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-border text-center">
             <Music2 className="mb-2 h-6 w-6 text-muted-foreground" />

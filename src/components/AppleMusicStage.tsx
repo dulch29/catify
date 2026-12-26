@@ -54,6 +54,7 @@ interface AppleMusicStageProps {
 }
 
 type StageRightMode = "lyrics" | "queue";
+type MobileStageTab = "player" | "lyrics" | "queue";
 
 function formatRemaining(posMs: number, durMs: number): string {
   if (!durMs || durMs <= 0) return "-0:00";
@@ -87,6 +88,7 @@ export function AppleMusicStage({
   onToggleMv,
 }: AppleMusicStageProps) {
   const [rightMode, setRightMode] = useState<StageRightMode>("lyrics");
+  const [mobileTab, setMobileTab] = useState<MobileStageTab>("player");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrubMs, setScrubMs] = useState<number | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -115,24 +117,50 @@ export function AppleMusicStage({
   return (
     <div className="animate-stage-enter relative z-10 flex h-full w-full flex-col overflow-hidden text-white select-none">
       {/* Minimal Floating Top Bar */}
-      <header className="relative z-20 flex h-12 shrink-0 items-center justify-between px-5 lg:h-14 lg:px-6">
+      <header className="relative z-20 flex h-12 shrink-0 items-center justify-between gap-2 px-4 sm:px-5 lg:h-14 lg:px-6">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onBackToLibrary}
-            className="flex h-8 items-center gap-1 rounded-full bg-white/10 px-3.5 text-xs font-medium text-white/90 backdrop-blur-xl transition-colors hover:bg-white/20 cursor-pointer"
+            className="flex h-8 items-center gap-1 rounded-full bg-white/10 px-3 text-xs font-medium text-white/90 backdrop-blur-xl transition-colors hover:bg-white/20 cursor-pointer"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
-            <span>Library</span>
+            <span className="hidden sm:inline">Library</span>
           </button>
           <button
             type="button"
             onClick={onOpenSearch}
-            className="flex h-8 items-center gap-1.5 rounded-full bg-white/10 px-3 text-xs font-medium text-white/75 backdrop-blur-xl transition-colors hover:bg-white/20 hover:text-white cursor-pointer"
+            className="hidden h-8 items-center gap-1.5 rounded-full bg-white/10 px-3 text-xs font-medium text-white/75 backdrop-blur-xl transition-colors hover:bg-white/20 hover:text-white cursor-pointer sm:flex"
           >
             <Search className="h-3.5 w-3.5" />
             <span>Search</span>
           </button>
+        </div>
+
+        {/* Mobile 3-way switcher */}
+        <div className="flex items-center rounded-full bg-white/10 p-0.5 backdrop-blur-xl md:hidden">
+          {(
+            [
+              ["player", "Player"],
+              ["lyrics", "Lyrics"],
+              ["queue", "Queue"],
+            ] as [MobileStageTab, string][]
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => {
+                setMobileTab(id);
+                if (id === "lyrics" || id === "queue") setRightMode(id);
+              }}
+              className={cn(
+                "rounded-full px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer",
+                mobileTab === id ? "bg-white text-zinc-900" : "text-white/70"
+              )}
+            >
+              {label}
+            </button>
+          ))}
         </div>
 
         <div className="flex items-center gap-2">
@@ -163,13 +191,18 @@ export function AppleMusicStage({
         </div>
       </header>
 
-      {/* Main 2-Column Apple Music Layout */}
-      <div className="mx-auto flex min-h-0 w-full max-w-[1340px] flex-1 items-center justify-center gap-8 px-6 pb-6 md:gap-14 md:px-10 lg:gap-24 lg:px-20 xl:gap-32">
+      {/* Main 2-Column Apple Music Layout (switches to single active tab on mobile) */}
+      <div className="mx-auto flex min-h-0 w-full max-w-[1340px] flex-1 items-center justify-center gap-8 px-5 pb-6 md:gap-12 md:px-10 lg:gap-24 lg:px-20 xl:gap-32">
         {/* LEFT COLUMN: Artwork + Controls */}
-        <div className="flex w-[min(360px,38vw)] shrink-0 flex-col items-center">
-          {/* Album Artwork (scales cleanly to viewport height so it never clips on 960x600) */}
+        <div
+          className={cn(
+            "flex w-full max-w-[360px] shrink-0 flex-col items-center md:w-[min(360px,38vw)]",
+            mobileTab !== "player" && "hidden md:flex"
+          )}
+        >
+          {/* Album Artwork */}
           <div
-            className="aspect-square w-[min(320px,36vh,34vw)] overflow-hidden rounded-2xl bg-white/5 shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out"
+            className="aspect-square w-[min(280px,72vw,36vh)] overflow-hidden rounded-2xl bg-white/5 shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out md:w-[min(320px,36vh,34vw)]"
             style={{ transform: isPlaying ? "scale(1)" : "scale(0.95)" }}
           >
             {currentTrack?.artworkUrl ? (
@@ -398,7 +431,10 @@ export function AppleMusicStage({
         {/* RIGHT COLUMN: Full Apple Music Synced Lyrics / Queue */}
         <div
           key={rightMode}
-          className="animate-view-enter h-full min-w-0 max-w-[680px] flex-1 overflow-hidden"
+          className={cn(
+            "animate-view-enter h-full min-w-0 max-w-[680px] flex-1 overflow-hidden",
+            mobileTab === "player" && "hidden md:block"
+          )}
         >
           {rightMode === "lyrics" ? (
             <LyricsView
@@ -468,8 +504,8 @@ export function AppleMusicStage({
         </div>
       </div>
 
-      {/* Bottom-Right Floating Apple Music Pills */}
-      <div className="pointer-events-none absolute bottom-5 right-6 flex items-center gap-2.5">
+      {/* Bottom-Right Floating Apple Music Pills (tablet & desktop) */}
+      <div className="pointer-events-none absolute bottom-5 right-6 hidden items-center gap-2.5 md:flex">
         <button
           type="button"
           onClick={() => setRightMode("lyrics")}

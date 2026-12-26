@@ -93,7 +93,7 @@ export function PlayerCard({
   };
 
   return (
-    <aside className="liquid-glass-elevated relative z-10 flex h-full w-[280px] shrink-0 flex-col border-l border-border xl:w-[320px]">
+    <aside className="liquid-glass-elevated relative z-10 hidden h-full w-[280px] shrink-0 flex-col border-l border-border lg:flex xl:w-[320px]">
       {/* Header */}
       <div className="flex h-12 items-center justify-between px-5">
         <span className="text-sm font-semibold tracking-tight text-foreground">

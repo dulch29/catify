@@ -19,6 +19,8 @@ import { AppleMusicStage } from "@/components/AppleMusicStage";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ExportModal, type ExportTarget } from "@/components/ExportModal";
 import { ImportModal } from "@/components/ImportModal";
+import { MobileMiniBar } from "@/components/MobileMiniBar";
+import { MobileTabBar } from "@/components/MobileTabBar";
 import { PlayerCard } from "@/components/PlayerCard";
 import { Sidebar } from "@/components/Sidebar";
 import { SwapSourceModal } from "@/components/SwapSourceModal";
@@ -622,6 +624,22 @@ export default function App() {
             }}
             mvEnabled={mvEnabled}
             onToggleMv={handleToggleMv}
+          />
+
+          <MobileMiniBar
+            currentTrack={currentTrack}
+            playback={playback}
+            onOpenStage={() => setLyricsStageOpen(true)}
+            onTogglePlay={() => void api.playbackToggle()}
+            onNext={() => void handleNext()}
+          />
+
+          <MobileTabBar
+            activeView={activeView}
+            onSelectView={(v) => {
+              setLyricsStageOpen(false);
+              setActiveView(v);
+            }}
           />
         </>
       )}
